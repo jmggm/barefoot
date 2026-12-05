@@ -15,9 +15,6 @@
 <meta name="twitter:description" content="Live project status from Guided Growth Marketing for Barefoot Cottages.">
 <meta name="twitter:image" content="https://barefoot.guidedgrowthmktg.com/og-image.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     color-scheme: light;
@@ -36,10 +33,25 @@
     --sec-num-bg:#3a4543; --sec-border:#445250;
   }
   *{box-sizing:border-box;}
-  body{margin:0;font-family:"Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s;}
   .wrap{max-width:1000px;margin:0 auto;padding:24px 28px 64px;}
 
+  .hsummary{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px;}
+  .hstat{flex:1 1 150px;background:var(--note-bg);border:1px solid var(--line);border-radius:9px;padding:12px 15px;}
+  .hstat .hl{font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+  .hstat .hv{font-size:19px;font-weight:700;color:var(--text);}
+  .hstat.accent .hv{color:var(--accent);}
+  .hmonth{margin-bottom:6px;}
+  .hmonth .hmh{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:700;padding:14px 0 8px;border-bottom:1px solid var(--line);}
+  .hours .hrow{display:flex;flex-wrap:nowrap;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px;}
+  .hours .hrow .hd{flex:0 0 62px;color:var(--muted);font-size:12px;}
+  .hours .hrow .hw{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;color:var(--text-soft);}
+  .hours .hrow .hh{flex:0 0 60px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text);}
+  .hours .hsub{display:flex;flex-wrap:nowrap;gap:14px;padding:10px 0 4px;font-size:13px;font-weight:700;}
+  .hours .hsub .hw{flex:1 1 auto;min-width:0;} .hours .hsub .hh{flex:0 0 60px;text-align:right;font-variant-numeric:tabular-nums;} .hours .hsub .hd{flex:0 0 62px;}
+  .hnote{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6;}
+  @media(max-width:560px){ .hours .hrow .hd,.hours .hsub .hd{flex-basis:52px;font-size:11px;} }
   .internal-flag{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted);background:var(--note-bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:18px;}
   .internal-flag b{color:var(--text-soft);}
   .internal-flag .ico{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto;}
@@ -53,6 +65,8 @@
 
   .cobrand{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:0 2px;color:var(--text);}
   .cobrand .ggm-wm{font-weight:800;font-size:16px;letter-spacing:.3px;}
+  .cobrand .ggm-logo{height:26px;width:auto;display:block;filter:brightness(0) invert(0.16);}
+  html[data-theme="dark"] .cobrand .ggm-logo{filter:none;}
   .cobrand .bdiv{width:1px;height:22px;background:var(--line);}
   .cobrand .client-chip{font-weight:700;font-size:14px;color:var(--accent);}
   .cobrand .client-logo{height:26px;width:auto;display:block;}
@@ -174,7 +188,7 @@
   <div class="switcher" id="switcher"><span class="lbl">Client</span></div>
 
   <div class="cobrand">
-    <span class="ggm-wm">Guided Growth Marketing</span>
+    <img class="ggm-logo" src="https://cdn.prod.website-files.com/6488a672da016b312ac69d74/6a03d4fc32e4f584e265cd90_GG-Logo-white%20(1).png" alt="Guided Growth Marketing">
     <span class="bdiv" aria-hidden="true"></span>
     <img class="client-logo" id="client-logo" alt="" hidden>
     <span class="client-chip" id="client-chip"></span>
@@ -219,6 +233,7 @@
     <button class="tab active" data-view="deliverables" onclick="showView('deliverables')">Deliverables</button>
     <button class="tab" data-view="overview" onclick="showView('overview')">Overview</button>
     <button class="tab" data-view="activity" onclick="showView('activity')">Activity</button>
+    <button class="tab" data-view="hours" onclick="showView('hours')">Hours</button>
   </div>
 
   <div id="view-deliverables" class="view">
@@ -245,19 +260,30 @@
     </section>
   </div>
 
+  <div id="view-hours" class="view" hidden>
+    <section class="hours" id="hours-sec">
+      <div class="sec-head" style="cursor:default"><span class="sec-num" style="background:var(--olive)">&#8721;</span><h3>Hours</h3></div>
+      <div class="hsummary" id="hours-summary"></div>
+      <div id="hours-body"></div>
+      <p class="hnote" id="hours-note"></p>
+    </section>
+  </div>
+
   <footer>www.guidedgrowthmktg.com</footer>
 </div>
 
-<script type="application/json" id="data-barefoot">{"engagement": {"client": "Barefoot Cottages","preparedFor": "Michael McDowell","dates": "July 2026 to January 2027","note": "6-month engagement","boardType": "project","objective": "Move Barefoot Cottages from a rental model to individual unit sales: a standalone conversion landing page for all 48 units, plus managed Google and Meta campaigns that turn paid traffic into qualified buyer inquiries, with every lead tracked.","milestones": [{"label": "Phase 1","sub": "Build + Launch (Weeks 1-3)","items": ["Kickoff and gather inventory, pricing, and photos","Build the Webflow landing page with conversion copy and the 48-unit pricing section","Set up lead capture: form, click-to-call, brochure download","Install GA4, Meta pixel, and conversion tracking","Build initial Google and Meta campaigns and creative"]},{"label": "Phase 2","sub": "Run + Optimize (Months 1-2)","items": ["Launch paid campaigns across Google and Meta","Twice-monthly optimizations on targeting and bids","Monitor lead flow and cost per lead","Deliver the first monthly performance report"]},{"label": "Phase 3","sub": "Scale + Sustain (Months 3-6)","items": ["Scale what is working, pause what is not","Monthly creative refreshes to fight ad fatigue","Landing page tweaks based on real conversion data","Monthly reporting through the full term","Adjust as units sell and inventory narrows"]}],"notIncluded": "Paid media spend (billed directly by the platforms) · Webflow hosting and domain · Ongoing SEO or content publishing · Buyer follow-up and sales outreach · CRM buildout beyond basic lead routing · Professional photography or video production.","contacts": [{"name": "Jimmy Montchal","org": "Guided Growth Marketing","role": "Owner"},{"name": "Bill Montchal","org": "Guided Growth Marketing","role": "Sales consulting"},{"name": "Michael McDowell","org": "Barefoot Cottages","role": "Primary contact"}]},"lastUpdated": "2026-07-23","brandColor": "#2E7D82","updateDays": [],"publicMeta": {"title": "Barefoot Cottages Engagement Tracker | Guided Growth Marketing","ogTitle": "Barefoot Cottages Engagement Tracker","ogDescription": "Live project status for the Barefoot Cottages unit sales launch: landing page build and paid campaigns, by Guided Growth Marketing.","ogImage": "https://barefoot.guidedgrowthmktg.com/og-image.png","twitterDescription": "Live project status from Guided Growth Marketing for Barefoot Cottages.","url": "https://barefoot.guidedgrowthmktg.com/","favicon": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADaklEQVR4nO2by08TURTGv3Zo5WULKkGkQdHExJBA0dLwDxBCDASj0oSFCxNd6MKFiYkLiYEENbLRBSa6dSMLN4IVUCMbYxBjwhuUl9IWU8BCbSvTx7gqgdIpU3OHezud3669d8453zfn3pnpA1BJbzT/c1D5nVaBdCGkGG5rSUqT5MksixZDihlaKYFSUTwgre6EDqWq8HiIdYNoByhJPCCuJ64BShMfJZ4uSXuAktlhgFLPfpRYfdpEg0plq051CdAugDabBqRL+0eJ6lU7gHYBtEl7AzJIB6wpO4UO2wXJ84PhMAJ8EIEgD5dnHfMry5hwujAw+Q2utTXS5e2AuAHJouM46LI4GLIyUWgwwFxiQmOlGbfP1uHTzBwe9b/DuNMlW36ml0D1iVI8v3oZDeYK2XIwbQAAcFotWs81wFxikiU+8wYAgEYD3KqrlSX2nu8BTZ3PMLW0tPlan8HBlH8ANqsFNqsFGpGPaMqKj6AozwiXh+zGSL0D+FAYs2437vXY8WJwKOHcchP5ZUDdgK28/PI14fjB3BziOZkyYGkPrvuxMGXAYaMh4Tjp9Q8wZkBDpfj1PhSOYNThJJ6T+p2gPoNDcV4+zlsq0VxtFZ3XPz4Ot9dLPP+eG9B17UrSx/xYWcWD170yVMNAB+zGwNQ02rvt+O3zyxKfqT0gFo8/gKH5BawH/sqWg2kD8rKzcLO2Bq9uXMfpoyWy5GDagCiH9ufiyaVmlBUXEY9N/VlAowGy9XocLyhAvbkcF6vOQBvngSBTp8Pdxno0dT6FQPDjW+odIAiAb4PHyKID7d12PLT3ic49WViIqtJjRPNTNyCWrs9DCPBB0XHFGxAKR7Dq84mOFxmNRPMxZ4CO42R56hODOQNsVgsydTrRcbf3D9F8TNwJ5uzbfhVIxPDPRaK5U+JZIIrH78fH7zMEq2FwCSTifk8vNkIhojGZWAK7EREEdLzpg31klHhs5g0YnJ3H47fvMbLokCU+EwZEIgICQR5+nsevNS/mlpcx5nDiw+S07N8PEjegf2wCFS1tpMPKRkptgnKgGkC7ANqoBtAugDabBiT7T4tUJ6pX7QDaBdBmmwHpsgy26tzRAUo3IVafugTivanULoinS7QDlGaCmB5JIlP5p/S7nUhJe0CqdoOUutP+v8Npzz8OaQ5CdIh2BwAAAABJRU5ErkJggg=="},"sections": [{"num": "1","title": "Landing Page Build","items": [{"id": "p1a","label": "Kickoff and asset gathering (unit inventory, pricing, photos, brochure)","status": "notstarted","target": "","done": ""},{"id": "p1b","label": "Webflow landing page built with sales-focused hero and conversion copy","status": "notstarted","target": "","done": ""},{"id": "p1c","label": "Pricing and inventory section covering all 48 units","status": "notstarted","target": "","done": ""},{"id": "p1d","label": "Lead capture built in: contact form, click-to-call, gated brochure download","status": "notstarted","target": "","done": ""},{"id": "p1e","label": "GA4, Meta pixel, and conversion events wired and tested","status": "notstarted","target": "","done": ""},{"id": "p1f","label": "Landing page live in production","status": "notstarted","target": "","done": ""}]},{"num": "2","title": "Campaign Launch","items": [{"id": "p2a","label": "Google Search campaign built and launched","status": "notstarted","target": "","done": ""},{"id": "p2b","label": "Meta campaign built and launched","status": "notstarted","target": "","done": ""},{"id": "p2c","label": "Initial ad creative set produced (copy and statics)","status": "notstarted","target": "","done": ""},{"id": "p2d","label": "Conversion tracking verified end to end","status": "notstarted","target": "","done": ""}]},{"num": "3","title": "Run + Optimize","items": [{"id": "p3a","label": "Twice-monthly campaign optimizations underway","status": "notstarted","target": "","done": ""},{"id": "p3b","label": "Monthly ad creative refreshes","status": "notstarted","target": "","done": ""},{"id": "p3c","label": "Landing page improvements from live conversion data","status": "notstarted","target": "","done": ""}]},{"num": "R","title": "Reporting (6-month term)","items": [{"id": "r1","label": "Monthly performance report - Month 1 (spend, leads, cost per lead, lead quality)","status": "notstarted","target": "","done": ""},{"id": "r2","label": "Monthly performance report - Month 2","status": "notstarted","target": "","done": ""},{"id": "r3","label": "Monthly performance report - Month 3","status": "notstarted","target": "","done": ""},{"id": "r4","label": "Monthly performance report - Month 4","status": "notstarted","target": "","done": ""},{"id": "r5","label": "Monthly performance report - Month 5","status": "notstarted","target": "","done": ""},{"id": "r6","label": "Monthly performance report - Month 6","status": "notstarted","target": "","done": ""},{"id": "r7","label": "End-of-term summary and recommendations","status": "notstarted","target": "","done": ""}]}],"log": [{"date": "2026-07-23","text": "Engagement approved. Kickoff call being scheduled with the Barefoot Cottages team."}]}</script>
+<script type="application/json" id="data-barefootcottages">
+{"_readme":"Barefoot Cottages tracker canonical data. INTERNAL truth: notes and blocked statuses live here and are never published. The client page at barefoot.guidedgrowthmktg.com renders a sanitized copy (notes dropped, blocked shown as progress). Publish only on Jimmy's OK, via the jmggm PAT at Edlio/.gh-token.","engagement":{"client":"Barefoot Cottages","preparedFor":"Michael McDowell","dates":"July 2026 to January 2027","note":"6-month engagement","boardType":"project","objective":"Move Barefoot Cottages from a rental model to individual unit sales: a standalone conversion landing page for all 48 units, plus managed Google and Meta campaigns that turn paid traffic into qualified buyer inquiries, with every lead tracked.","milestones":[{"label":"Phase 1","sub":"Build + Launch (Weeks 1-3)","items":["Kickoff and gather inventory, pricing, and photos","Build the Webflow landing page with conversion copy and the 48-unit pricing section","Set up lead capture: form, click-to-call, brochure download","Install GA4, Meta pixel, and conversion tracking","Build initial Google and Meta campaigns and creative"]},{"label":"Phase 2","sub":"Run + Optimize (Months 1-2)","items":["Launch paid campaigns across Google and Meta","Twice-monthly optimizations on targeting and bids","Monitor lead flow and cost per lead","Deliver the first monthly performance report"]},{"label":"Phase 3","sub":"Scale + Sustain (Months 3-6)","items":["Scale what is working, pause what is not","Monthly creative refreshes to fight ad fatigue","Landing page tweaks based on real conversion data","Monthly reporting through the full term","Adjust as units sell and inventory narrows"]}],"notIncluded":"Paid media spend (billed directly by the platforms) · Webflow hosting and domain · Ongoing SEO or content publishing · Buyer follow-up and sales outreach · CRM buildout beyond basic lead routing · Professional photography or video production.","contacts":[{"name":"Jimmy Montchal","org":"Guided Growth Marketing","role":"Owner"},{"name":"Bill Montchal","org":"Guided Growth Marketing","role":"Sales consulting"},{"name":"Michael McDowell","org":"Barefoot Cottages","role":"Primary contact"}]},"lastUpdated":"2026-12-05","brandColor":"#2E7D82","updateDays":[],"sections":[{"num":"1","title":"Landing Page Build","items":[{"id":"p1a","label":"Kickoff and asset gathering (unit inventory, pricing, photos, brochure)","status":"complete","target":"","done":"2026-08-07"},{"id":"p1b","label":"Webflow landing page built with sales-focused hero and conversion copy","status":"complete","target":"","done":"2026-10-08"},{"id":"p1c","label":"Pricing and inventory section covering all 48 units","status":"complete","target":"","done":"2026-10-08"},{"id":"p1d","label":"Lead capture built in: contact form, click-to-call, gated brochure download","status":"progress","target":"","done":""},{"id":"p1e","label":"GA4, Meta pixel, and conversion events wired and tested","status":"complete","target":"","done":"2026-11-17"},{"id":"p1f","label":"Landing page live in production","status":"complete","target":"","done":"2026-10-08","links":[{"label":"Live","url":"https://www.barefootatportstjoe.com"}]}]},{"num":"2","title":"Campaign Launch","items":[{"id":"p2a","label":"Google Search campaign built and launched","status":"complete","target":"","done":"2026-10-22"},{"id":"p2b","label":"Meta campaign built and launched","status":"complete","target":"","done":"2026-12-01"},{"id":"p2c","label":"Initial ad creative set produced (copy and statics)","status":"complete","target":"","done":"2026-11-17"},{"id":"p2d","label":"Conversion tracking verified end to end","status":"complete","target":"","done":"2026-12-01"},{"id":"p2e","label":"Meta retargeting for engaged site visitors","status":"notstarted","target":"","done":"","links":[]}]},{"num":"3","title":"Run + Optimize","items":[{"id":"p3a","label":"Twice-monthly campaign optimizations underway","status":"progress","target":"","done":""},{"id":"p3b","label":"Monthly ad creative refreshes","status":"progress","target":"","done":""},{"id":"p3c","label":"Landing page improvements from live conversion data","status":"notstarted","target":"","done":""}]},{"num":"R","title":"Reporting (6-month term)","items":[{"id":"r1","label":"Monthly performance report - Month 1 (spend, leads, cost per lead, lead quality)","status":"complete","target":"","done":"2026-11-17"},{"id":"r2","label":"Monthly performance report - Month 2","status":"notstarted","target":"","done":""},{"id":"r3","label":"Monthly performance report - Month 3","status":"notstarted","target":"","done":""},{"id":"r4","label":"Monthly performance report - Month 4","status":"notstarted","target":"","done":""},{"id":"r5","label":"Monthly performance report - Month 5","status":"notstarted","target":"","done":""},{"id":"r6","label":"Monthly performance report - Month 6","status":"notstarted","target":"","done":""},{"id":"r7","label":"End-of-term summary and recommendations","status":"notstarted","target":"","done":""}]}],"log":[{"date":"2026-07-23","text":"Engagement approved. Kickoff call being scheduled with the Barefoot Cottages team."},{"date":"2026-07-31","text":"Partnership agreement signed. Landing page build and campaign planning underway."},{"date":"2026-08-07","text":"Unit inventory, pricing and property photography received from the Barefoot Cottages team."},{"date":"2026-08-26","text":"Buyer brochure designed: a digital PDF covering the community, amenities, location, floor plans and available homes."},{"date":"2026-10-13","text":"Site reviewed with the Barefoot Cottages team and approved for launch on the October 13 review call."},{"date":"2026-10-08","text":"Floor plan pricing, Available Now homes and the interactive 48-cottage community map live on the site."},{"date":"2026-10-08","text":"Landing page live at barefootatportstjoe.com."},{"date":"2026-10-15","text":"Sales line (850) 399-1325 now live across the site, alongside the inquiry form, tour booking and brochure download."},{"date":"2026-10-22","text":"Google Search campaigns launched for brand, local market and regional second-home searches."},{"date":"2026-10-29","text":"First Google Search optimization: budget rebalanced between campaigns, bid limits set and off-target searches excluded."},{"date":"2026-11-17","text":"Facebook and Instagram ad creative (five ads) produced and shared for review."},{"date":"2026-11-17","text":"Meta pixel installed site-wide, joining GA4 and Google Ads tracking for inquiries, calls, tour bookings and brochure downloads."},{"date":"2026-11-17","text":"First monthly performance report shared with the Barefoot Cottages team."},{"date":"2026-11-17","text":"Google Search ads refreshed with current pricing and availability."},{"date":"2026-11-30","text":"Launch ad creative approved by the Barefoot Cottages team."},{"date":"2026-11-30","text":"Second Google Search optimization: more budget to the strongest campaign, more off-target searches excluded, and an investor-focused search campaign started."},{"date":"2026-12-01","text":"Meta campaigns launched on Facebook and Instagram, built to Meta's housing ad rules."},{"date":"2026-12-01","text":"Tracking checked end to end before the Meta launch: inquiries and calls recorded in GA4, Google Ads and Meta."},{"date":"2026-12-03","text":"Marketing update covering site and campaign results from October 22 to December 2 shared with the Barefoot Cottages team."}]}
+</script>
 
 <script>
 const CLIENTS = {};
 document.querySelectorAll('script[type="application/json"][id^="data-"]').forEach(function(s){ CLIENTS[s.id.replace('data-','')] = JSON.parse(s.textContent); });
-const ORDER = ["barefoot"];
+const ORDER = ["barefootcottages"];
 const STATUS_LABEL = { notstarted:"Not started", progress:"In progress", blocked:"In progress", complete:"Complete" };
 const STATUS_CLASS = { notstarted:"notstarted", progress:"progress", blocked:"progress", complete:"complete" };
 
-let activeClient = (typeof ORDER!=="undefined" && ORDER.length) ? ORDER[0] : "barefoot";
+let activeClient = (typeof ORDER!=="undefined" && ORDER.length) ? ORDER[0] : "edlio";
 try{ const s=localStorage.getItem('cpt-client'); if(s && CLIENTS[s]) activeClient = s; }catch(e){}
 let DATA = CLIENTS[activeClient];
 
@@ -282,6 +308,7 @@ function applyClientLogo(){
     const dark=document.documentElement.getAttribute('data-theme')==='dark';
     img.src = dark ? (bl.dark||bl.light) : (bl.light||bl.dark);
     img.alt = ((DATA.engagement&&DATA.engagement.client)||'')+' logo';
+    img.style.filter = dark ? '' : (bl.lightFilter || '');
     img.hidden=false; if(chip) chip.hidden=true;
   } else {
     img.hidden=true; img.removeAttribute('src'); if(chip) chip.hidden=false;
@@ -333,8 +360,31 @@ function showView(v){
   document.querySelectorAll('.view').forEach(el=>{ el.hidden = (el.id!=='view-'+v); });
   document.querySelectorAll('.tab').forEach(b=>{ b.classList.toggle('active', b.dataset.view===v); });
 }
+function money(n){ return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function renderHours(){
+  const H=DATA.hours; const tabBtn=document.querySelector('.tab[data-view="hours"]');
+  if(!H||!H.months||!H.months.length){ if(tabBtn) tabBtn.hidden=true; return; }
+  if(tabBtn) tabBtn.hidden=false;
+  let total=0;
+  const body=H.months.map(m=>{
+    const sub=(m.entries||[]).reduce((s,e)=>s+(+e.hours||0),0); total+=sub;
+    const rows=(m.entries||[]).map(e=>
+      `<div class="hrow"><span class="hd">${fmt(e.date)}</span><span class="hw">${esc(e.work)}</span><span class="hh">${(+e.hours).toFixed(2)}</span></div>`).join('');
+    return `<div class="hmonth"><div class="hmh">${esc(m.label)}</div>${rows}`+
+           `<div class="hsub"><span class="hd"></span><span class="hw">${esc(m.label)} subtotal</span><span class="hh">${sub.toFixed(2)}</span></div></div>`;
+  }).join('');
+  document.getElementById('hours-body').innerHTML=body;
+  const amt=total*(+H.rate||0);
+  document.getElementById('hours-summary').innerHTML=
+    `<div class="hstat"><div class="hl">Hours to date</div><div class="hv">${total.toFixed(2)}</div></div>`+
+    `<div class="hstat"><div class="hl">Rate</div><div class="hv">$${H.rate}/hr</div></div>`+
+    `<div class="hstat accent"><div class="hl">Amount to date</div><div class="hv">${money(amt)}</div></div>`;
+  document.getElementById('hours-note').textContent=H.note||'';
+}
+
 function renderFeed(){
-  const log=(DATA.log||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);
+  const FEED_LIMIT=(parseInt(DATA.feedLimit,10)>0)?parseInt(DATA.feedLimit,10):20;
+  const log=(DATA.log||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,FEED_LIMIT);
   const list=document.getElementById('feed-list');
   list.innerHTML = log.length
     ? log.map(e=>`<div class="fitem"><span class="fdate">${fmt(e.date)}</span><span class="ftext">${e.text||''}</span></div>`).join('')
@@ -414,7 +464,7 @@ function render(){
   const _lu=DATA.lastUpdated?new Date(DATA.lastUpdated+'T00:00:00'):null; document.getElementById('updated').textContent=_lu?_lu.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):"-";
   const _nw=document.getElementById('nextwrap'), _ns=nextSync(DATA.updateDays); if(_nw){ if(_ns){ document.getElementById('nextupd').textContent=_ns.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); _nw.hidden=false; } else { _nw.hidden=true; } }
   if(isRetainer){ const b=document.getElementById('trackbadge'); b.className='trackbadge tb-green'; b.innerHTML='<span class=\"tb-dot\"></span>Active retainer'; } else { renderBadge(pct); }
-  renderFeed(); renderTimeline();
+  renderFeed(); renderTimeline(); renderHours();
 }
 
 (function init(){
